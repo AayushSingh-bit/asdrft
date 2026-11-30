@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaniVerse - Local Language Community</title>
+    <style>
+        /* Simple, clean styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 6px;
+            width: 250px;
+            background-color: #fafafa;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        .chat-box {
+            border: 1px solid #ccc;
+            height: 150px;
+            padding: 10px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+        }
+        .guidelines {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <h1>VaniVerse</h1>
+        <p>Practice Regional Languages with Supportive Local Partners</p>
+    </header>
+
+    <nav>
+        <a href="#profile">Create Profile</a>
+        <a href="#match">Find Partners</a>
+        <a href="#chat">Practice Chat</a>
+        <a href="#safety">Guidelines & Moderation</a>
+    </nav>
+
+    <!-- Section 1: User Profile & Proficiency -->
+    <div class="container" id="profile">
+        <h2>1. Your Language Profile</h2>
+        <form onsubmit="saveProfile(event)">
+            <label>Your Name:</label>
+            <input type="text" id="userName" placeholder="Enter your name" required>
+            
+            <label>Language You Speak (Native/Fluent):</label>
+            <select id="nativeLang">
+                <option value="Punjabi">Punjabi</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Tamil">Tamil</option>
+            </select>
+
+            <label>Language You Want to Learn & Proficiency:</label>
+            <select id="learnLang">
+                <option value="Punjabi - Beginner">Punjabi (Beginner)</option>
+                <option value="Tamil - Beginner">Tamil (Beginner)</option>
+                <option value="Marathi - Intermediate">Marathi (Intermediate)</option>
+            </select>
+
+            <button type="submit">Save Profile</button>
+        </form>
+        <p id="profileMsg" style="color: green; font-weight: bold;"></p>
+    </div>
+
+    <!-- Section 2: Partner Matching & Conversation Requests -->
+    <div class="container" id="match">
+        <h2>2. Partner Matching</h2>
+        <p>Connect with verified community members based on your language goals:</p>
+        <div class="grid">
+            <!-- Partner 1 -->
+            <div class="card">
+                <h3>Simran Kaur</h3>
+                <p><strong>Speaks:</strong> Punjabi (Native)</p>
+                <p><strong>Learning:</strong> English (Intermediate)</p>
+                <button onclick="sendRequest('Simran Kaur')">Send Request</button>
+                <button class="btn-danger" onclick="reportUser('Simran Kaur')">Report</button>
+            </div>
+
+            <!-- Partner 2 -->
+            <div class="card">
+                <h3>Karthik R.</h3>
+                <p><strong>Speaks:</strong> Tamil (Native)</p>
+                <p><strong>Learning:</strong> Hindi (Beginner)</p>
+                <button onclick="sendRequest('Karthik R.')">Send Request</button>
+                <button class="btn-danger" onclick="reportUser('Karthik R.')">Report</button>
+            </div>
+
+            <!-- Partner 3 -->
+            <div class="card">
+                <h3>Ananya Das</h3>
+                <p><strong>Speaks:</strong> Bengali (Native)</p>
+                <p><strong>Learning:</strong> Punjabi (Beginner)</p>
+                <button onclick="sendRequest('Ananya Das')">Send Request</button>
+                <button class="btn-danger" onclick="reportUser('Ananya Das')">Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Messaging / Conversation Practice -->
+    <div class="container" id="chat">
+        <h2>3. Conversation Practice Room</h2>
+        <p>Chatting with: <strong id="chatPartner">Simran Kaur</strong></p>
+        <div class="chat-box" id="chatBox">
+            <p><strong>Simran Kaur:</strong> Sat Sri Akal! Ready to practice Punjabi today?</p>
+        </div>
+        <input type="text" id="chatInput" placeholder="Type your message here...">
+        <button onclick="sendMessage()">Send Message</button>
+    </div>
+
+    <!-- Section 4: Community Guidelines & Moderation -->
+    <div class="container" id="safety">
+        <h2>4. Community Guidelines & Moderation Panel</h2>
+        <div class="guidelines">
+            <h3>Community Rules</h3>
+            <ul>
+                <li>Be respectful and patient with beginners.</li>
+                <li>No spam, hate speech, or offensive language.</li>
+                <li>Keep conversations focused on language and culture learning.</li>
+            </ul>
+        </div>
+
+        <h3>Moderator Queue (Admin View)</h3>
+        <p id="modLog">No active reports. Community is safe.</p>
+    </div>
+
+    <!-- Simple JavaScript for Interactive Demo -->
+    <script>
+        function saveProfile(event) {
+            event.preventDefault();
+            let name = document.getElementById("userName").value;
+            let learn = document.getElementById("learnLang").value;
+            document.getElementById("profileMsg").innerText = "Profile saved for " + name + "! Matching you for " + learn + ".";
+        }
+
+        function sendRequest(partnerName) {
+            alert("Conversation request sent to " + partnerName + "! Switching chat room to " + partnerName + ".");
+            document.getElementById("chatPartner").innerText = partnerName;
+        }
+
+        function sendMessage() {
+            let input = document.getElementById("chatInput");
+            let chatBox = document.getElementById("chatBox");
+            if (input.value.trim() !== "") {
+                chatBox.innerHTML += "<p><strong>You:</strong> " + input.value + "</p>";
+                input.value = "";
+            }
+        }
+
+        function reportUser(partnerName) {
+            let reason = prompt("Why are you reporting " + partnerName + "?");
+            if (reason) {
+                alert("Report submitted to moderators.");
+                document.getElementById("modLog").innerHTML = "<strong>Flagged User:</strong> " + partnerName + " | <strong>Reason:</strong> " + reason + " (Status: Under Review)";
+            }
+        }
+    </script>
+
+</body>
+</html>
